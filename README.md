@@ -30,6 +30,4 @@ Click **👤 Profile** in the popup (or the extension options page) to fill in y
 - Greenhouse
 - Generic HTML forms (most company career pages)
 
----
 
-Built by [Armaan](https://github.com/YOUR_USERNAME)

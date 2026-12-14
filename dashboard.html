@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application Tracker</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>Application Tracker</h1>
+        <div class="header-actions">
+          <button id="addManual" type="button" class="btn-secondary">+ Add manually</button>
+          <button id="exportCsv" type="button" class="btn-secondary">Export CSV</button>
+          <a href="options.html" class="btn-secondary">Edit profile</a>
+        </div>
+      </header>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">Total applied</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statInterview">0</span>
+          <span class="stat-label">Interviews</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statOffer">0</span>
+          <span class="stat-label">Offers</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statRejected">0</span>
+          <span class="stat-label">Rejected</span>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <input id="searchInput" type="search" placeholder="Search company or role…" />
+        <select id="statusFilter">
+          <option value="">All statuses</option>
+          <option value="applied">Applied</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+
+      <table class="apps-table" id="appsTable">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Role</th>
+            <th>Platform</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="appsBody">
+        </tbody>
+      </table>
+
+      <p id="emptyState" class="empty-state" hidden>
+        No applications logged yet. Fill a job form with the extension and it will appear here automatically.
+      </p>
+    </main>
+
+    <!-- Add / edit modal -->
+    <div id="modal" class="modal" hidden>
+      <div class="modal-box">
+        <h2 id="modalTitle">Add application</h2>
+        <form id="modalForm">
+          <input type="hidden" id="editId" />
+
+          <label>
+            Company *
+            <input id="mCompany" type="text" required />
+          </label>
+          <label>
+            Role *
+            <input id="mRole" type="text" required />
+          </label>
+          <label>
+            Platform
+            <input id="mPlatform" type="text" placeholder="Greenhouse, Lever, LinkedIn…" />
+          </label>
+          <label>
+            URL
+            <input id="mUrl" type="url" />
+          </label>
+          <label>
+            Date applied
+            <input id="mDate" type="date" />
+          </label>
+          <label>
+            Status
+            <select id="mStatus">
+              <option value="applied">Applied</option>
+              <option value="interview">Interview</option>
+              <option value="offer">Offer</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </label>
+          <label>
+            Notes
+            <textarea id="mNotes" rows="3"></textarea>
+          </label>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn-primary">Save</button>
+            <button type="button" id="modalCancel" class="btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

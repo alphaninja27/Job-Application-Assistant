@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <main class="container">
+
+      <header class="popup-header">
+        <h1>Job Assistant</h1>
+        <div class="header-links">
+          <button id="openDashboard" type="button" class="link-btn">📋 Tracker</button>
+          <button id="openProfile" type="button" class="link-btn">👤 Profile</button>
+        </div>
+      </header>
+
+      <div class="divider"></div>
+
+      <p id="status" role="status" class="status-line scanning">Scanning page…</p>
+
+      <!-- Suggestions -->
+      <section id="suggestionsSection" hidden>
+        <div class="suggestions-list" id="suggestions"></div>
+        <div class="fill-actions">
+          <button id="fillApproved" type="button" class="btn-primary">Fill approved fields</button>
+          <button id="rescan" type="button" class="btn-ghost">↻ Re-scan</button>
+        </div>
+      </section>
+
+      <!-- Success -->
+      <section id="successSection" hidden>
+        <p class="success-msg" id="successMsg"></p>
+        <button id="logApplication" type="button" class="btn-primary">📋 Log this application</button>
+        <button id="rescan2" type="button" class="btn-ghost">↻ Scan again</button>
+      </section>
+
+      <!-- No profile saved -->
+      <section id="noProfileSection" hidden>
+        <p>Save your profile first, then come back to auto-fill forms.</p>
+        <button id="goProfile" type="button" class="btn-primary">👤 Open profile</button>
+      </section>
+
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
